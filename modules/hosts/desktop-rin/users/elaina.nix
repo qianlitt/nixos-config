@@ -42,6 +42,7 @@
             game
             stylix
             ai
+            mpv
           ])
         ++ (with inputs.self.factory; [
           (gpgImportKey {
