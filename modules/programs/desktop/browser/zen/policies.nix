@@ -32,14 +32,14 @@
         "browser.topsites.contile.enabled" = false; # 禁用新标签页的赞助商/推荐内容
         "browser.translations.enable" = false; # 禁用内置网页翻译功能
 
-        "privacy.resistFingerprinting" = true; # 对抗浏览器指纹追踪
-        "privacy.resistFingerprinting.randomization.canvas.use_siphash" = true; # 使用 SipHash 算法对 Canvas 指纹进行随机化
-        "privacy.resistFingerprinting.randomization.daily_reset.enabled" = true; # Canvas 指纹每天重置
-        "privacy.resistFingerprinting.randomization.daily_reset.private.enabled" = true; # 隐私模式下 Canvas 指纹也每日重置
-        "privacy.resistFingerprinting.block_mozAddonManager" = true; # 阻止网站通过 mozAddonManager 检测已安装扩展
-        "privacy.resistFingerprinting.letterboxing" = true; # 隐藏真实窗口与屏幕尺寸
-        "privacy.spoof_english" = 2; # 向网站报告英语语言偏好，掩盖真实语言
-        "privacy.firstparty.isolate" = true; # 不同网站的 Cookie、缓存、存储完全隔离
+        # "privacy.resistFingerprinting" = true; # 对抗浏览器指纹追踪
+        # "privacy.resistFingerprinting.randomization.canvas.use_siphash" = true; # 使用 SipHash 算法对 Canvas 指纹进行随机化
+        # "privacy.resistFingerprinting.randomization.daily_reset.enabled" = true; # Canvas 指纹每天重置
+        # "privacy.resistFingerprinting.randomization.daily_reset.private.enabled" = true; # 隐私模式下 Canvas 指纹也每日重置
+        # "privacy.resistFingerprinting.block_mozAddonManager" = true; # 阻止网站通过 mozAddonManager 检测已安装扩展
+        # "privacy.resistFingerprinting.letterboxing" = true; # 隐藏真实窗口与屏幕尺寸
+        # "privacy.spoof_english" = 2; # 向网站报告英语语言偏好，掩盖真实语言
+        # "privacy.firstparty.isolate" = true; # 不同网站的 Cookie、缓存、存储完全隔离
 
         "dom.battery.enabled" = false; # 禁用 Battery API
         "network.cookie.cookieBehavior" = 5; # 绝所有第三方 Cookie，并隔离第一方 Cookie
