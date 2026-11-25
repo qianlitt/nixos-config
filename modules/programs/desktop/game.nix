@@ -58,8 +58,8 @@
       # 二进制文件编辑器
       bbe
 
-      # 《鸣潮》命令行 CLI 管理器
-      ps.ww-manager
+      ps.ww-manager # 《鸣潮》命令行 CLI 管理器
+      ps.creamlinux
     ];
 
     # Lutris
