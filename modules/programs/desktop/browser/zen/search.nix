@@ -100,6 +100,20 @@
           ];
           definedAliases = ["@ddg"];
         };
+        "Galgame" = {
+          urls = [
+            {
+              template = "https://www.searchgal.top";
+              params = [
+                {
+                  name = "s";
+                  value = "{searchTerms}";
+                }
+              ];
+            }
+          ];
+          definedAliases = ["gal"];
+        };
 
         bing.metaData.hidden = "true";
       };
