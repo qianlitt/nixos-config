@@ -34,7 +34,6 @@
       packages = with pkgs; [
         # git tools
         git
-        pre-commit
 
         # Nix
         nil # lsp
