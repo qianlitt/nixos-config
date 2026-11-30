@@ -98,7 +98,7 @@
               ];
             }
           ];
-          definedAliases = ["ddg" "@ddg"];
+          definedAliases = ["@ddg"];
         };
 
         bing.metaData.hidden = "true";
