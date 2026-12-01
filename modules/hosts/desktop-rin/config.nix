@@ -25,6 +25,7 @@
 
     boot.kernelParams = [
       "acpi_backlight=native" # 笔记本屏幕背光
+      "rtw89_core.disable_ps_mode=Y" # 禁用 rtw89 网卡电源管理
     ];
   };
 }
