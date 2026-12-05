@@ -43,13 +43,7 @@
         statix # linter
         nurl # Generate Nix fetcher calls from repository URLs
 
-        # MCP Dependencies
-        uv
-        nodejs
-
-        # MCP
-        # mcp-nixos
-        codebase-memory-mcp
+        mcp-nixos
 
         # secrets
         age
