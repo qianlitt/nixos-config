@@ -33,6 +33,7 @@
             aseprite
             homeManager."git.full"
             homeManager."nixvim.full"
+            homeManager."compress.full"
 
             hyprland
             homeManager."hyprland<->noctalia"

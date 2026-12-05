@@ -37,6 +37,7 @@
       du = "du -sh";
       py = "python";
       yz = "yazi";
+      ex = "ouch decompress";
     };
   };
 }
