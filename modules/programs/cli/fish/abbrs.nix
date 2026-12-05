@@ -26,6 +26,12 @@
       # fastfetch
       ff = "fastfetch";
 
+      # zellij
+      zj = "zellij";
+      zja = "zellij attach";
+      zjr = "zellij run";
+      zjls = "zellij list-sessions";
+
       ip = "ip -c";
       df = "df -h";
       du = "du -sh";
