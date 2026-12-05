@@ -36,23 +36,31 @@
           # GitHub CLI
           gh.enable = true;
 
-          # # A syntax-highlighting pager for git, diff, grep, and blame output
-          # delta = {
-          #   enable = true;
-          #   enableGitIntegration = true;
-          #   options = {
-          #     diff-so-fancy = true;
-          #     line-numbers = true;
-          #     true-color = "always";
-          #   };
-          # };
+          # A syntax-highlighting pager for git, diff, grep, and blame output
+          delta = {
+            enable = true;
+            enableGitIntegration = true;
+            options = {
+              diff-so-fancy = true;
+              line-numbers = true;
+              true-color = "always";
+            };
+          };
 
           # Git TUI
           lazygit = {
             enable = true;
 
             settings = {
-              git.overrideGpg = true;
+              git = {
+                overrideGpg = true;
+                diffRenderers = [
+                  {
+                    command = "delta --dark --paging=never";
+                    colorArg = "always";
+                  }
+                ];
+              };
             };
           };
         };
