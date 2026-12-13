@@ -17,7 +17,7 @@ local apps = {
 		key = "SUPER + A",
 	},
 	fileManager = {
-		program = "dolphin",
+		program = "luciole",
 		key = "SUPER + E",
 	},
 }

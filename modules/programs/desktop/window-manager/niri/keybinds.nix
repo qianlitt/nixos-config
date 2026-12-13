@@ -17,7 +17,7 @@
       key = "Mod+A";
     };
     fileManager = {
-      program = "dolphin";
+      program = "luciole";
       key = "Mod+E";
     };
   in {

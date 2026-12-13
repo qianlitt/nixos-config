@@ -6,11 +6,11 @@
 
         audio
         displayManager
-        dolphin
         fcitx5
         fonts
         keyboard
         localsend
+        luciole
 
         hyprland
         # niri

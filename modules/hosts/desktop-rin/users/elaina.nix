@@ -19,6 +19,7 @@
             discord
             fcitx5
             kitty
+            luciole
             obsidian
             telegram
             chromium
