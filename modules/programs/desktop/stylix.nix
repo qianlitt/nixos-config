@@ -12,9 +12,6 @@
   flake.modules.nixos.stylix = {pkgs, ...}: let
     # 色彩方案: https://tinted-theming.github.io/tinted-gallery/
     themeName = "catppuccin-mocha";
-
-    # 本仓库自打包的派生，见 modules/pkgs/
-    ps = inputs.self.packages.${pkgs.stdenv.hostPlatform.system};
   in {
     imports = [
       inputs.stylix.nixosModules.stylix
@@ -29,8 +26,8 @@
       polarity = "dark"; # 强制深色主题
       base16Scheme = "${pkgs.base16-schemes}/share/themes/${themeName}.yaml";
       cursor = {
-        name = "rose-pine-cursor";
-        package = ps.rose-pine-cursor;
+        name = "BreezeX-RosePine-Linux";
+        package = pkgs.rose-pine-cursor;
         size = 20;
       };
       fonts = {
