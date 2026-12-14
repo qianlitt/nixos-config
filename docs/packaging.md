@@ -1,73 +1,17 @@
 # 打包指南
 
-## 新增一个包
+## 新增或更新自打包软件
 
-以 `modules/pkgs/foo/` 为例：
+在上游的 `pkgs/` 中维护包定义，并在 `default.nix` 中用 `pkgs.callPackage` 导出。如果一个包依赖另一个自打包的软件，在 `default.nix` 中把依赖作为参数传入。`rime-data-tiger` 和 `huma-rime` 使用这种方式。[qianlitt/nur-packages](https://github.com/qianlitt/nur-packages)
 
-```nix
-# package.nix
-{
-  perSystem = {pkgs, ...}: {
-    packages.foo = pkgs.stdenvNoCC.mkDerivation rec {
-      pname = "foo";
-      version = "1.0.0";
+上游合并变更后，在本仓库运行 `nix flake update nur-qianlitt` 更新锁定版本。可用 `nix build github:qianlitt/nur-packages#包名` 直接构建上游软件包。
 
-      src = fetchFromGitHub {
-        owner = "...";
-        repo = "foo";
-        rev = "...";
-        hash = "sha256-...";
-      };
+## 在配置中使用
 
-      installPhase = ''
-        runHook preInstall
-        mkdir -p $out/bin
-        cp foo $out/bin/
-        runHook postInstall
-      '';
-
-      meta = with lib; {
-        description = "...";
-        homepage = "...";
-        license = licenses.mit;
-      };
-    };
-}
-```
-
-### 需要依赖另一个自打包的包
-
-可以从 `config.packages` 取，不要重复写派生。见 `modules/pkgs/rime-data-tiger/package.nix`：
+`nur-qianlitt` 的 `nixpkgs` 跟随本仓库。按目标平台选取上游的包，例如在 NixOS 模块中获取 `aria-conf`。
 
 ```nix
-{
-  perSystem = {
-    config,
-    pkgs,
-    ...
-  }: {
-    packages.rime-data-tiger = pkgs.runCommand "huma-rime-rime-data" {} ''
-      mkdir -p $out/share/rime-data
-      cp -r ${config.packages.huma-rime}/. $out/share/rime-data/
-    '';
-  };
-}
+inputs.nur-qianlitt.packages.${pkgs.stdenv.hostPlatform.system}.aria-conf
 ```
 
-## 使用自己的包
-
-直接引用：
-
-```nix
-# modules/programs/desktop/stylix.nix（节选）
-{inputs, ...}: {
-  flake.modules.nixos.stylix = {config, lib, pkgs, ...}: let
-    cfg = config.modules.desktop.stylix;
-
-    # 本仓库自打包的派生，见 modules/pkgs/
-    ps = inputs.self.packages.${pkgs.stdenv.hostPlatform.system};
-  in {
-    stylix.cursor.package = ps.rose-pine-cursor;
-  };
-}
-```
+完整用法见 [Aria2 模块](../modules/services/downloader/aria.nix)。

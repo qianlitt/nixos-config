@@ -4,7 +4,7 @@
       name = "rime-data-custom";
       paths = [
         prev.rime-ice
-        inputs.self.packages.${prev.stdenv.hostPlatform.system}.rime-data-tiger
+        inputs.nur-qianlitt.packages.${prev.stdenv.hostPlatform.system}.rime-data-tiger
       ];
     };
 

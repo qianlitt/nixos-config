@@ -47,6 +47,10 @@
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nur-qianlitt = {
+      url = "github:qianlitt/nur-packages";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     quadlet-nix.url = "github:SEIAROTg/quadlet-nix";
     rustfs = {
       url = "github:rustfs/rustfs-flake";

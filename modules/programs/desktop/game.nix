@@ -40,7 +40,7 @@
   };
 
   flake.modules.homeManager.game = {pkgs, ...}: let
-    ps = inputs.self.packages.${pkgs.stdenv.hostPlatform.system};
+    nurPackages = inputs.nur-qianlitt.packages.${pkgs.stdenv.hostPlatform.system};
   in {
     home.packages = with pkgs; [
       # 帧率、温度、负载显示
@@ -58,8 +58,8 @@
       # 二进制文件编辑器
       bbe
 
-      ps.ww-manager # 《鸣潮》命令行 CLI 管理器
-      ps.creamlinux
+      nurPackages.ww-manager # 《鸣潮》命令行 CLI 管理器
+      nurPackages.creamlinux
     ];
 
     # Lutris

@@ -16,7 +16,7 @@ flowchart TB
     Targets["hosts 和 users 下的 flake-parts.nix"]
     Builders["flake.lib<br/>mkNixos / mkHomeManager"]
     Configs["nixosConfigurations.rin / frieren<br/>homeConfigurations.elaina"]
-    Tooling["perSystem<br/>packages / devShells / formatter / checks"]
+    Tooling["perSystem<br/>devShells / formatter / checks"]
     Overlays["overlays"]
 
     Declarations -.->|nix run .#write-flake| Entry
@@ -39,7 +39,7 @@ flowchart TB
 - `flake.modules.<class>.<name>` 是原始模块注册表。同一 class 和名称下的定义会合并，因此一台主机的硬件、服务和用户可以分散在多个文件中。
 - `flake.lib.modules.<class>.<name>` 由 [keyedModules.nix](../modules/lib/keyedModules.nix) 从注册表派生。每个包装模块以 `flake.modules.<class>.<name>` 为稳定的 `key`，供 Nix 模块系统在多条导入路径中去重。仓库内引用已注册模块时使用 `self.lib.modules` 或 `inputs.self.lib.modules`。
 - `flake.factory` 存放参数化函数，由调用方把返回的模块加进 `imports`，或合并进 `flake.modules`。例如主机用 `factory.i18n` 选择语言，公共用户定义用 `factory.user` 生成账户和 Home Manager 接入模块。
-- `perSystem` 按平台导出本地软件包、开发环境、格式化器和检查。Overlay 通过 `flake.overlays` 暴露，例如 Fcitx5 overlay 使用同平台的 `rime-data-tiger` 包。
+- `perSystem` 按平台导出开发环境、格式化器和检查。自打包的软件由 `nur-qianlitt` 输入提供。Overlay 通过 `flake.overlays` 暴露，例如 Fcitx5 overlay 从该输入获取同平台的 `rime-data-tiger`。参见[打包指南](packaging.md)。
 - Darwin 有模块注册和 `mkDarwin` 辅助函数，当前 flake 没有 `nix-darwin` 输入或 `darwinConfigurations` 目标。
 
 ## 2. NixOS 配置如何组装

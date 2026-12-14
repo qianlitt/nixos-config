@@ -14,12 +14,12 @@
   };
 
   flake.modules.homeManager.ai = {pkgs, ...}: let
-    ps = inputs.self.packages.${pkgs.stdenv.hostPlatform.system};
+    system = pkgs.stdenv.hostPlatform.system;
   in {
     # llm-agents.nix: https://github.com/numtide/llm-agents.nix
     home.packages =
       (with pkgs; [uv nodejs]) # MCP Dependencise
-      ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
+      ++ (with inputs.llm-agents.packages.${system}; [
         # AI Coding Agents
         claude-code
         codex
@@ -27,8 +27,7 @@
 
         # Utilities
         cc-switch-cli
-
-        ps.learnharness
-      ]);
+      ])
+      ++ [inputs.nur-qianlitt.packages.${system}.learnharness];
   };
 }

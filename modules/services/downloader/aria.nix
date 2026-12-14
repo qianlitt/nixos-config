@@ -2,9 +2,6 @@
   flake.modules.nixos."services.aria" = {pkgs, ...}: let
     homeDir = "/var/lib/aria2";
     downloadDir = "${homeDir}/Downloads";
-
-    # 本仓库自打包的派生，见 modules/pkgs/
-    ps = inputs.self.packages.${pkgs.stdenv.hostPlatform.system};
   in {
     # 配置 nixpkgs 的 Aria2 服务
     services.aria2 = {
@@ -120,7 +117,7 @@
       # 复制和链接 aria-conf 中的文件
       tmpfiles.rules = let
         home = homeDir;
-        src = ps.aria-conf;
+        src = inputs.nur-qianlitt.packages.${pkgs.stdenv.hostPlatform.system}.aria-conf;
       in [
         # 复制 dht.dat / dht6.dat
         "C ${home}/dht.dat  0644 aria2 aria2 - ${src}/dht.dat"
