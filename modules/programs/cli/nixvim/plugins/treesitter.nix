@@ -14,7 +14,7 @@
         indent.enable = true; # 启用缩进
         folding.enable = true; # 启用折叠
 
-        # 非语言特定的语法解析器，语言相关 grammar 分散在各 lang/#.nix 中
+        # 通用解析器，语言专用解析器由 lang/ 下的模块提供。
         grammarPackages = with config.programs.nixvim.plugins.treesitter.package.builtGrammars; [
           comment
           diff
