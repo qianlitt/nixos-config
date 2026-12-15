@@ -2,10 +2,22 @@
 #
 # Docs: https://github.com/folke/snacks.nvim/blob/main/docs/picker.md
 {
-  flake.modules.homeManager."nixvim.plugins" = {
+  flake.modules.homeManager."nixvim.plugins" = let
+    projectPicker = source: ''function() Snacks.picker.${source}({ cwd = require("nixvim.root").get() }) end'';
+    gitPicker = source: ''function() Snacks.picker.${source}({ cwd = require("nixvim.root").git() }) end'';
+  in {
     programs.nixvim = {
       plugins.snacks.settings.picker = {
         enabled = true;
+
+        actions.toggle_cwd.__raw = ''
+          function(picker)
+            local root = require("nixvim.root").get(picker.input.filter.current_buf)
+            local cwd = vim.fn.getcwd()
+            picker:set_cwd(picker:cwd() == root and cwd or root)
+            picker:find()
+          end
+        '';
 
         # 设置 picker 窗口快捷键
         win = {
@@ -30,8 +42,8 @@
         # ── Top Pickers & Explorer ──
         {
           key = "<leader><space>";
-          action.__raw = "function() Snacks.picker.smart() end";
-          options.desc = "Smart Find Files";
+          action.__raw = projectPicker "smart";
+          options.desc = "Smart Find Files (Root Dir)";
         }
         {
           key = "<leader>,";
@@ -40,8 +52,8 @@
         }
         {
           key = "<leader>/";
-          action.__raw = "function() Snacks.picker.grep() end";
-          options.desc = "Grep";
+          action.__raw = projectPicker "grep";
+          options.desc = "Grep (Root Dir)";
         }
         {
           key = "<leader>:";
@@ -67,12 +79,17 @@
         }
         {
           key = "<leader>ff";
-          action.__raw = "function() Snacks.picker.files() end";
-          options.desc = "Find Files";
+          action.__raw = projectPicker "files";
+          options.desc = "Find Files (Root Dir)";
+        }
+        {
+          key = "<leader>fF";
+          action.__raw = "function() Snacks.picker.files({ cwd = vim.fn.getcwd() }) end";
+          options.desc = "Find Files (cwd)";
         }
         {
           key = "<leader>fg";
-          action.__raw = "function() Snacks.picker.git_files() end";
+          action.__raw = gitPicker "git_files";
           options.desc = "Find Git Files";
         }
         {
@@ -89,59 +106,59 @@
         # ── git ──
         {
           key = "<leader>gb";
-          action.__raw = "function() Snacks.picker.git_branches() end";
+          action.__raw = gitPicker "git_branches";
           options.desc = "Git Branches";
         }
         {
           key = "<leader>gl";
-          action.__raw = "function() Snacks.picker.git_log() end";
+          action.__raw = gitPicker "git_log";
           options.desc = "Git Log";
         }
         {
           key = "<leader>gL";
-          action.__raw = "function() Snacks.picker.git_log_line() end";
+          action.__raw = gitPicker "git_log_line";
           options.desc = "Git Log Line";
         }
         {
           key = "<leader>gs";
-          action.__raw = "function() Snacks.picker.git_status() end";
+          action.__raw = gitPicker "git_status";
           options.desc = "Git Status";
         }
         {
           key = "<leader>gS";
-          action.__raw = "function() Snacks.picker.git_stash() end";
+          action.__raw = gitPicker "git_stash";
           options.desc = "Git Stash";
         }
         {
           key = "<leader>gd";
-          action.__raw = "function() Snacks.picker.git_diff() end";
+          action.__raw = gitPicker "git_diff";
           options.desc = "Git Diff (Hunks)";
         }
         {
           key = "<leader>gf";
-          action.__raw = "function() Snacks.picker.git_log_file() end";
+          action.__raw = gitPicker "git_log_file";
           options.desc = "Git Log File";
         }
 
         # ── gh (GitHub CLI) ──
         {
           key = "<leader>gi";
-          action.__raw = "function() Snacks.picker.gh_issue() end";
+          action.__raw = gitPicker "gh_issue";
           options.desc = "GitHub Issues (open)";
         }
         {
           key = "<leader>gI";
-          action.__raw = ''function() Snacks.picker.gh_issue({ state = "all" }) end'';
+          action.__raw = ''function() Snacks.picker.gh_issue({ state = "all", cwd = require("nixvim.root").git() }) end'';
           options.desc = "GitHub Issues (all)";
         }
         {
           key = "<leader>gp";
-          action.__raw = "function() Snacks.picker.gh_pr() end";
+          action.__raw = gitPicker "gh_pr";
           options.desc = "GitHub Pull Requests (open)";
         }
         {
           key = "<leader>gP";
-          action.__raw = ''function() Snacks.picker.gh_pr({ state = "all" }) end'';
+          action.__raw = ''function() Snacks.picker.gh_pr({ state = "all", cwd = require("nixvim.root").git() }) end'';
           options.desc = "GitHub Pull Requests (all)";
         }
 
@@ -158,14 +175,25 @@
         }
         {
           key = "<leader>sg";
-          action.__raw = "function() Snacks.picker.grep() end";
-          options.desc = "Grep";
+          action.__raw = projectPicker "grep";
+          options.desc = "Grep (Root Dir)";
+        }
+        {
+          key = "<leader>sG";
+          action.__raw = "function() Snacks.picker.grep({ cwd = vim.fn.getcwd() }) end";
+          options.desc = "Grep (cwd)";
         }
         {
           key = "<leader>sw";
           mode = ["n" "x"]; # 同时用于 normal 和 visual 模式
-          action.__raw = "function() Snacks.picker.grep_word() end";
-          options.desc = "Visual selection or word";
+          action.__raw = projectPicker "grep_word";
+          options.desc = "Visual selection or word (Root Dir)";
+        }
+        {
+          key = "<leader>sW";
+          mode = ["n" "x"];
+          action.__raw = "function() Snacks.picker.grep_word({ cwd = vim.fn.getcwd() }) end";
+          options.desc = "Visual selection or word (cwd)";
         }
 
         # ── search ──
@@ -268,9 +296,9 @@
 
         # ── LSP ──
         {
-          key = "gd";
-          action.__raw = "function() Snacks.picker.lsp_definitions() end";
-          options.desc = "Goto Definition";
+          key = "<leader>gg";
+          action.__raw = ''function() Snacks.lazygit({ cwd = require("nixvim.root").git() }) end'';
+          options.desc = "LazyGit (Git Root)";
         }
         {
           key = "gD";

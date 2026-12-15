@@ -11,9 +11,7 @@
       end
     '';
 
-    root = ''
-      vim.fs.root(0, {".git", "package.json", ".svn"}) or vim.fn.getcwd()
-    '';
+    root = ''require("nixvim.root").get()'';
   in {
     programs.nixvim = {
       plugins.snacks.settings = {
