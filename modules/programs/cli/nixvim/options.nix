@@ -14,6 +14,7 @@
         updatetime = 200; # 更新间隔。较短的间隔对 LSP 诊断悬浮提示等更友好
 
         # 搜索与补全
+        wildmode = "longest:full,full"; # longest:full 先补全最长公共前缀，full 再显示所有匹配项
         ignorecase = true; # 搜索时忽略大小写
         smartcase = true; # 智能大小写。若搜索词中包含大写字母，则自动区分大小写
         completeopt = "menu,menuone,noselect"; # 补全菜单行为。menu 显示菜单，menuone 即使只有一个匹配也显示，noselect 不自动选中第一项
