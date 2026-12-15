@@ -7,15 +7,11 @@
       plugins.lint = {
         enable = true;
 
-        lazyLoad.settings.event = ["BufWritePost" "BufReadPost" "InsertLeave"];
+        lazyLoad.settings.event = "BufWritePost";
 
         autoCmd = {
           event = ["BufWritePost"]; # 保存时运行
-          callback.__raw = ''
-            function()
-              require('lint').try_lint()
-            end
-          '';
+          callback.__raw = ''require("nixvim.editing").lint'';
         };
       };
     };

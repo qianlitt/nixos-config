@@ -1,37 +1,32 @@
-# conform.nvim - formatter plugin
-#
-# Home Page: https://github.com/stevearc/conform.nvim
 {
   flake.modules.homeManager."nixvim.plugins" = {
-    lib,
-    pkgs,
-    ...
-  }: {
     programs.nixvim = {
+      extraFiles."lua/nixvim/editing.lua".source = ../utils/editing.lua;
       plugins.conform-nvim = {
         enable = true;
-
         lazyLoad.settings = {
           event = "BufWritePre";
           cmd = "ConformInfo";
-          keys = [
-            {
-              __unkeyed-1 = "<leader>cf";
-              __unkeyed-3.__raw = ''
-                function()
-                  require("conform").format({ async = true })
-                end
-              '';
-              desc = "Format buffer";
-            }
-          ];
         };
-
         settings = {
-          formatters_by_ft."_" = ["squeeze_blanks" "trim_whitespace" "trim_newlines"];
-          formatters.squeeze_blanks.command = lib.getExe' pkgs.coreutils "cat";
+          default_format_opts.lsp_format = "fallback";
+          format_on_save.__raw = ''require("nixvim.editing").on_save'';
         };
       };
+      keymaps = [
+        {
+          key = "<leader>cf";
+          mode = ["n" "x"];
+          action.__raw = ''function() require("conform").format({ async = true }) end'';
+          options.desc = "Format Buffer or Selection";
+        }
+        {
+          key = "<leader>cF";
+          mode = ["n" "x"];
+          action.__raw = ''function() require("conform").format({ async = true, formatters = { "injected" }, lsp_format = "never" }) end'';
+          options.desc = "Format Injected Languages";
+        }
+      ];
     };
   };
 }
