@@ -7,6 +7,7 @@
       };
       opts = {
         # 文件与编辑
+        timeoutlen = 300; # 可以更快的速度触发 which-key
         autowrite = true; # 自动保存修改过的文件
         confirm = true; # 退出前确认
         undofile = true; # 持久化撤销
