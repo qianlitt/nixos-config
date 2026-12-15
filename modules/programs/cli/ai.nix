@@ -22,6 +22,7 @@
       ++ (with inputs.llm-agents.packages.${system}; [
         # AI Coding Agents
         claude-code
+        chatgpt
         codex
         dsh
 
