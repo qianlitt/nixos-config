@@ -33,7 +33,9 @@
           # 系统剪贴板
           # unnamed: 在别处可以直接中键粘贴，但不会进入 Ctrl+V 的剪贴板
           # unnamedplus: 在别处可以直接 Ctrl+V 粘贴
-          register = "unnamedplus";
+          #
+          # SSH 环境下禁用系统剪贴板共享
+          register.__raw = ''vim.env.SSH_CONNECTION and "" or "unnamedplus"'';
         };
 
         # 性能优化
