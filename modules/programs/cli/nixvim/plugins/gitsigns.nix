@@ -7,7 +7,7 @@
       plugins.gitsigns = {
         enable = true;
 
-        lazyLoad.settings.event = "BufReadPost";
+        lazyLoad.settings.event = ["BufReadPost" "BufNewFile"];
 
         settings = {
           signs = {
@@ -26,7 +26,7 @@
             changedelete.text = "▎";
           };
 
-          on_attach = ''
+          on_attach.__raw = ''
             function(buffer)
               local gs = package.loaded.gitsigns
 

@@ -52,8 +52,6 @@
           options.desc = "Todo/Fix/Fixme";
         }
       ];
-
-      dependencies.ripgrep.enable = true;
     };
   };
 }

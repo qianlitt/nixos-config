@@ -13,7 +13,7 @@
           options = {
             always_show_bufferline = false;
             diagnostics = "nvim_lsp";
-            diagnostics_indicator = ''
+            diagnostics_indicator.__raw = ''
               function(_, _, diag)
                 local error = (diag.error and "${config.nixvimIcons.diagnostics.Error}" .. diag.error .. " " or "")
                 local warn  = (diag.warning and "${config.nixvimIcons.diagnostics.Warn}" .. diag.warning or "")

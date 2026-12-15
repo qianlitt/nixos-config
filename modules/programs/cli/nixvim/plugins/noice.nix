@@ -14,7 +14,6 @@
 
           settings = {
             lsp.override = {
-              "cmp.entry.get_documentation" = true;
               "vim.lsp.util.convert_input_to_markdown_lines" = true;
             };
 
@@ -74,7 +73,7 @@
         {
           key = "<leader>snt";
           action.__raw = ''function() require("noice").cmd("pick") end'';
-          options.desc = "Noice Picker (Telescope/FzfLua)";
+          options.desc = "Noice Picker";
         }
         {
           key = "<c-f>";
