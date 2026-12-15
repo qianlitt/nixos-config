@@ -19,7 +19,7 @@
         completeopt = "menu,menuone,noselect"; # 补全菜单行为。menu 显示菜单，menuone 即使只有一个匹配也显示，noselect 不自动选中第一项
         inccommand = "nosplit"; # 增量替换预览
         grepformat = "%f:%l:%c:%m";
-        grepprg = "rg --vimgrep"; # 将 `:grep` 命令替换为 `regrep`
+        grepprg = "rg --vimgrep"; # 将 `:grep` 命令替换为 `ripgrep`
 
         # UI
         cursorline = true; # 高亮当前行
@@ -81,6 +81,8 @@
         formatoptions = "jcroqlnt"; # 自动格式化选项
         jumpoptions = "view"; # 保存跳转视图
       };
+
+      dependencies.ripgrep.enable = true;
     };
   };
 }
