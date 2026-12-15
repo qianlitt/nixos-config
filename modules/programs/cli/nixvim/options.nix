@@ -2,6 +2,7 @@
   flake.modules.homeManager."nixvim.base" = {
     programs.nixvim = {
       globals = {
+        markdown_recommended_style = 0; # 禁用 markdown 推荐样式
         mapleader = " ";
         maplocalleader = "\\";
       };
