@@ -48,6 +48,8 @@
         homeManager."nixvim.base"
         homeManager."nixvim.plugins"
         homeManager."nixvim.language"
+        # homeManager."nixvim.extra.dap"
+        # homeManager."nixvim.extra.test"
       ];
     };
   };
