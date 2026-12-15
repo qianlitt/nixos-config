@@ -6,29 +6,25 @@
     ...
   }: let
     inherit (config.programs.nixvim.plugins.treesitter.package) builtGrammars;
-    prettierFormatters = {
-      __unkeyed-1 = "prettierd";
-      __unkeyed-2 = "prettier";
-      timeout_ms = 2000;
-      stop_after_first = true;
-    };
   in {
     programs.nixvim = {
-      lsp.servers.ts_ls.enable = true;
+      extraPackages = [pkgs.prettier];
+      lsp.servers = {
+        ts_ls.enable = true;
+        html.enable = true;
+        cssls.enable = true;
+        # nvim-lspconfig 仅在检测到项目 Biome 配置时启动。
+        biome.enable = true;
+      };
       plugins = {
-        conform-nvim.settings = {
-          formatters_by_ft = {
-            javascript = prettierFormatters;
-            javascriptreact = prettierFormatters;
-            typescript = prettierFormatters;
-            typescriptreact = prettierFormatters;
-          };
-          formatters = {
-            prettierd.command = lib.getExe pkgs.prettierd;
-            prettier.command = lib.getExe' pkgs.prettier "prettier";
-          };
+        ts-autotag = {
+          enable = true;
+          lazyLoad.settings.ft = ["html" "javascriptreact" "typescriptreact" "javascript" "typescript"];
         };
-        treesitter.grammarPackages = lib.mkAfter (with builtGrammars; [javascript jsdoc json tsx typescript html]);
+        conform-nvim.settings = {
+          formatters_by_ft = lib.genAttrs ["javascript" "javascriptreact" "typescript" "typescriptreact" "html" "css"] (_: ["prettier"]);
+        };
+        treesitter.grammarPackages = lib.mkAfter (with builtGrammars; [javascript jsdoc tsx typescript html css]);
       };
     };
   };

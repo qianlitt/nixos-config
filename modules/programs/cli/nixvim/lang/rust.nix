@@ -13,6 +13,16 @@
         config.settings.rust-analyzer.check.command = "clippy";
       };
       plugins = {
+        crates = {
+          enable = true;
+          lazyLoad.settings.ft = "toml";
+          settings.lsp = {
+            enabled = true;
+            actions = true;
+            completion = true;
+            hover = true;
+          };
+        };
         conform-nvim.settings = {
           formatters_by_ft.rust = ["rustfmt"];
           formatters.rustfmt.command = lib.getExe pkgs.rustfmt;

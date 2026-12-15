@@ -10,7 +10,7 @@
     programs.nixvim = {
       lsp.servers.tinymist = {
         enable = true;
-        config = {
+        config.settings = {
           exportPdf = "onType";
           formatterMode = "typstyle";
         };

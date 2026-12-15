@@ -8,6 +8,7 @@
     inherit (config.programs.nixvim.plugins.treesitter.package) builtGrammars;
   in {
     programs.nixvim = {
+      extraPackages = [pkgs.shellcheck pkgs.patch];
       lsp.servers.bashls.enable = true;
       plugins = {
         conform-nvim.settings = {
@@ -21,7 +22,10 @@
             shfmt.command = lib.getExe pkgs.shfmt;
           };
         };
-        lint.lintersByFt.bash = ["bash"];
+        lint.lintersByFt = {
+          bash = ["bash"];
+          sh = ["shellcheck"];
+        };
         treesitter.grammarPackages = lib.mkAfter (with builtGrammars; [bash]);
       };
     };

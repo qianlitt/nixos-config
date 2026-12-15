@@ -5,6 +5,7 @@
   flake.modules.homeManager."nixvim.plugins" = {
     programs.nixvim = {
       plugins = {
+        friendly-snippets.enable = true;
         blink-cmp = {
           enable = true;
 
@@ -102,7 +103,7 @@
               per_filetype = {
                 gitcommit = ["git" "buffer"];
                 text = ["thesaurus" "buffer"];
-                markdown = ["thesaurus" "buffer"];
+                markdown = ["lsp" "path" "snippets" "thesaurus" "buffer"];
               };
             };
             fuzzy = {
