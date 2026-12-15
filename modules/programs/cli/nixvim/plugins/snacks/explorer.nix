@@ -2,9 +2,7 @@
 #
 # Docs: https://github.com/folke/snacks.nvim/blob/main/docs/explorer.md
 {
-  flake.modules.homeManager."nixvim.plugins" = {config, ...}: let
-    mkRaw = config.lib.nixvim.mkRaw;
-  in {
+  flake.modules.homeManager."nixvim.plugins" = {
     programs.nixvim = {
       plugins.snacks.settings.explorer = {
         enabled = true;
@@ -16,13 +14,13 @@
       keymaps = [
         {
           key = "<leader>fe";
-          action = mkRaw ''function() Snacks.explorer({ cwd = require("nixvim.root").get() }) end'';
+          action.__raw = ''function() Snacks.explorer({ cwd = require("nixvim.root").get() }) end'';
           options.desc = "Explorer Snacks (root dir)";
         }
         {
           # 打开当前工作目录
           key = "<leader>fE";
-          action = mkRaw ''
+          action.__raw = ''
             function()
               Snacks.explorer()
             end
