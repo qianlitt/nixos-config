@@ -6,16 +6,22 @@
     ...
   }: let
     inherit (config.programs.nixvim.plugins.treesitter.package) builtGrammars;
+    prettierFormatters = {
+      __unkeyed-1 = "prettierd";
+      __unkeyed-2 = "prettier";
+      timeout_ms = 2000;
+      stop_after_first = true;
+    };
   in {
     programs.nixvim = {
       lsp.servers.ts_ls.enable = true;
       plugins = {
         conform-nvim.settings = {
-          formatters_by_ft.javascript = {
-            __unkeyed-1 = "prettierd";
-            __unkeyed-2 = "prettier";
-            timeout_ms = 2000;
-            stop_after_first = true;
+          formatters_by_ft = {
+            javascript = prettierFormatters;
+            javascriptreact = prettierFormatters;
+            typescript = prettierFormatters;
+            typescriptreact = prettierFormatters;
           };
           formatters = {
             prettierd.command = lib.getExe pkgs.prettierd;

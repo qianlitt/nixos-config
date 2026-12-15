@@ -11,7 +11,10 @@
       lsp.servers.clangd.enable = true;
       plugins = {
         conform-nvim.settings = {
-          formatters_by_ft.cpp = ["clang-format"];
+          formatters_by_ft = {
+            c = ["clang-format"];
+            cpp = ["clang-format"];
+          };
           formatters.clang-format.command = lib.getExe' pkgs.clang-tools "clang-format";
         };
         lint.lintersByFt.cpp = ["clangtidy"];
