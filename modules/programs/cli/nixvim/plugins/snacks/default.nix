@@ -9,7 +9,15 @@
 
         settings = {
           bigfile.enabled = true; # 对大文件优化
-          indent.enabled = false; # 缩进线
+          indent = {
+            enabled = true;
+            indent.char = "┊";
+            scope = {
+              enabled = true;
+              char = "│";
+            };
+            animate.enabled = false;
+          };
           input.enabled = true; # 输入框
           notifier.enabled = true; # 通知
           quickfile.enabled = true; # 尽快加载文件
@@ -21,7 +29,7 @@
       };
 
       keymaps = [
-        # stratch - 临时缓冲区
+        # scratch - 临时缓冲区
         # Docs: https://github.com/folke/snacks.nvim/blob/main/docs/scratch.md
         {
           key = "<leader>.";
