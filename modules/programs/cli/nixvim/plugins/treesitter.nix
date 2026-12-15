@@ -1,11 +1,13 @@
 # nvim-treesitter
 #
 # Home Page: https://github.com/nvim-treesitter/nvim-treesitter
-#
-# NOTE: 该项目已归档，未来不知如何
 {
   flake.modules.homeManager."nixvim.plugins" = {config, ...}: {
     programs.nixvim = {
+      plugins.ts-comments = {
+        enable = true;
+        lazyLoad.settings.event = ["BufReadPre" "BufNewFile"];
+      };
       opts.foldlevelstart = 99; # 默认打开所有折叠
 
       plugins.treesitter = {

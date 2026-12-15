@@ -9,8 +9,12 @@
       lazyLoad.settings.event = "DeferredUIEnter";
 
       settings = {
-        n_line = 500;
+        n_lines = 500;
         custom_textobjects = {
+          a.__raw = ''
+            require('mini.ai').gen_spec.treesitter({ a = "@parameter.outer", i = "@parameter.inner" })
+          '';
+
           # o: code block (treesitter)
           o.__raw = ''
             require('mini.ai').gen_spec.treesitter({

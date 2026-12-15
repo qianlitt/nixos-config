@@ -23,6 +23,10 @@
         win = {
           # 输入窗口
           input.keys = {
+            "<A-c>" = {
+              __unkeyed = ["toggle_cwd"];
+              mode = ["n" "i"];
+            };
             # 关闭 picker 窗口
             "<Esc>" = {
               __unkeyed = ["close"];
@@ -101,6 +105,11 @@
           key = "<leader>fr";
           action.__raw = "function() Snacks.picker.recent() end";
           options.desc = "Recent";
+        }
+        {
+          key = "<leader>fR";
+          action.__raw = "function() Snacks.picker.recent({ filter = { cwd = true } }) end";
+          options.desc = "Recent (cwd)";
         }
 
         # ── git ──
@@ -294,54 +303,27 @@
           options.desc = "Colorschemes";
         }
 
-        # ── LSP ──
         {
           key = "<leader>gg";
           action.__raw = ''function() Snacks.lazygit({ cwd = require("nixvim.root").git() }) end'';
           options.desc = "LazyGit (Git Root)";
         }
         {
-          key = "gD";
-          action.__raw = "function() Snacks.picker.lsp_declarations() end";
-          options.desc = "Goto Declaration";
+          key = "<leader>gG";
+          action.__raw = "function() Snacks.lazygit() end";
+          options.desc = "LazyGit (cwd)";
         }
         {
-          key = "gr";
-          action.__raw = "function() Snacks.picker.lsp_references() end";
-          options = {
-            nowait = true;
-            desc = "References";
-          };
+          key = "<leader>gB";
+          mode = ["n" "x"];
+          action.__raw = "function() Snacks.gitbrowse() end";
+          options.desc = "Open Git Link";
         }
         {
-          key = "gI";
-          action.__raw = "function() Snacks.picker.lsp_implementations() end";
-          options.desc = "Goto Implementation";
-        }
-        {
-          key = "gy";
-          action.__raw = "function() Snacks.picker.lsp_type_definitions() end";
-          options.desc = "Goto T[y]pe Definition";
-        }
-        {
-          key = "gai";
-          action.__raw = "function() Snacks.picker.lsp_incoming_calls() end";
-          options.desc = "C[a]lls Incoming";
-        }
-        {
-          key = "gao";
-          action.__raw = "function() Snacks.picker.lsp_outgoing_calls() end";
-          options.desc = "C[a]lls Outgoing";
-        }
-        {
-          key = "<leader>ss";
-          action.__raw = "function() Snacks.picker.lsp_symbols() end";
-          options.desc = "LSP Symbols";
-        }
-        {
-          key = "<leader>sS";
-          action.__raw = "function() Snacks.picker.lsp_workspace_symbols() end";
-          options.desc = "LSP Workspace Symbols";
+          key = "<leader>gY";
+          mode = ["n" "x"];
+          action.__raw = ''function() Snacks.gitbrowse({ open = function(url) vim.fn.setreg("+", url) end }) end'';
+          options.desc = "Copy Git Link";
         }
       ];
     };
