@@ -9,9 +9,6 @@
 
         lazyLoad.settings = {
           cmd = [
-            "TodoFzfLua"
-            "TodoLocList"
-            "TodoQuickFix"
             "TodoTelescope"
             "TodoTrouble"
           ];
