@@ -1,5 +1,7 @@
 {
-  flake.factory.i18n = {lang ? "en"}: {lib, ...}: let
+  flake.factory.i18n = {
+    lang ? "en",
+  }: {lib, ...}: let
     locale =
       {
         en = "en_US.UTF-8";
