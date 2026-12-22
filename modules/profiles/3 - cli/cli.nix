@@ -19,24 +19,25 @@
     };
 
     homeManager.profile-cli = {
-      imports = with inputs.self.lib.modules;
-      with inputs.self.lib.modules.homeManager; [
-        profile-default
+      imports =
+        with inputs.self.lib.modules;
+        with inputs.self.lib.modules.homeManager; [
+          profile-default
 
-        cliTools
-        eza
-        fastfetch
-        fish
-        homeManager."git.min"
-        homeManager."nixvim.base"
-        shell
-        ssh
-        starship
-        tealdeer
-        yazi
-        zellij
-        zoxide
-      ];
+          cliTools
+          eza
+          fastfetch
+          fish
+          homeManager."git.min"
+          homeManager."nixvim.base"
+          shell
+          ssh
+          starship
+          tealdeer
+          yazi
+          zellij
+          zoxide
+        ];
     };
   };
 }

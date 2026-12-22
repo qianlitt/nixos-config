@@ -1,9 +1,10 @@
 {inputs, ...}: {
   flake.modules.nixos.rin = {
-    imports = with inputs.self.lib.modules.nixos;
-    with inputs.self.factory; [
-      elaina
-    ];
+    imports =
+      with inputs.self.lib.modules.nixos;
+      with inputs.self.factory; [
+        elaina
+      ];
 
     home-manager.users.elaina = {
       config,
