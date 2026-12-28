@@ -8,6 +8,19 @@
     domain = "lan.${config.systemConstants.admin.domain}";
     sopsFile = "${inputs.self.inputs.secrets}/hosts/frieren.yaml";
 
+    # 自定义上游 Host 时，location 需同时声明全部转发头。
+    rustfsProxyConfig = host: ''
+      proxy_http_version 1.1;
+      proxy_set_header Host ${host};
+      proxy_set_header X-Real-IP $remote_addr;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $scheme;
+      proxy_set_header X-Forwarded-Host $host;
+      proxy_set_header X-Forwarded-Server $hostname;
+      proxy_set_header Connection "";
+      proxy_cache_convert_head off;
+    '';
+
     bucket = config.services.niks3.s3.bucket;
     bucketPolicy = builtins.toJSON {
       Version = "2012-10-17";
@@ -71,13 +84,7 @@
             proxyPass = "http://127.0.0.1:9000";
             recommendedProxySettings = false;
             extraConfig = ''
-              proxy_http_version 1.1;
-              proxy_set_header Host s3.${domain};
-              proxy_set_header X-Real-IP $remote_addr;
-              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-              proxy_set_header X-Forwarded-Proto $scheme;
-              proxy_set_header Connection "";
-              proxy_cache_convert_head off;
+              ${rustfsProxyConfig "s3.${domain}"}
               proxy_connect_timeout 300s;
               chunked_transfer_encoding off;
             '';
@@ -96,13 +103,7 @@
             proxyPass = "http://127.0.0.1:9001";
             recommendedProxySettings = false;
             extraConfig = ''
-              proxy_http_version 1.1;
-              proxy_set_header Host rustfs.${domain};
-              proxy_set_header X-Real-IP $remote_addr;
-              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-              proxy_set_header X-Forwarded-Proto $scheme;
-              proxy_set_header Connection "";
-              proxy_cache_convert_head off;
+              ${rustfsProxyConfig "rustfs.${domain}"}
               proxy_connect_timeout 300s;
               chunked_transfer_encoding off;
             '';
@@ -129,13 +130,7 @@
             proxyPass = "http://127.0.0.1:9000/nix-cache/index.html";
             recommendedProxySettings = false;
             extraConfig = ''
-              proxy_http_version 1.1;
-              proxy_set_header Host s3.${domain};
-              proxy_set_header X-Real-IP $remote_addr;
-              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-              proxy_set_header X-Forwarded-Proto $scheme;
-              proxy_set_header Connection "";
-              proxy_cache_convert_head off;
+              ${rustfsProxyConfig "s3.${domain}"}
               chunked_transfer_encoding off;
             '';
           };
@@ -144,13 +139,7 @@
             proxyPass = "http://127.0.0.1:9000/nix-cache/";
             recommendedProxySettings = false;
             extraConfig = ''
-              proxy_http_version 1.1;
-              proxy_set_header Host s3.${domain};
-              proxy_set_header X-Real-IP $remote_addr;
-              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-              proxy_set_header X-Forwarded-Proto $scheme;
-              proxy_set_header Connection "";
-              proxy_cache_convert_head off;
+              ${rustfsProxyConfig "s3.${domain}"}
               chunked_transfer_encoding off;
             '';
           };
@@ -162,7 +151,7 @@
         address = "127.0.0.1:9000";
         accessKeyFile = config.sops.secrets."services/rustfs/accessKey".path;
         secretKeyFile = config.sops.secrets."services/rustfs/secretKey".path;
-        volumes = "/mnt/s3";
+        pools = [{volumes = ["/mnt/s3"];}];
       };
 
       # niks3
