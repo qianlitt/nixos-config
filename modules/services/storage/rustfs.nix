@@ -23,7 +23,7 @@
         user = lib.mkDefault "rustfs";
         group = lib.mkDefault "rustfs";
 
-        volumes = lib.mkDefault "/var/lib/rustfs";
+        pools = lib.mkDefault [{volumes = ["/var/lib/rustfs"];}];
 
         address = lib.mkDefault ":9000";
 
