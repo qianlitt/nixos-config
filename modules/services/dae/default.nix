@@ -14,6 +14,7 @@
     };
   in {
     imports = [inputs.daeuniverse.nixosModules.dae];
+
     services.dae = {
       enable = true;
       # Linux 7.4 的 *.extra 是 BTF 附加数据。上游更新 cilium/ebpf 后移除此补丁。
@@ -28,6 +29,7 @@
           '';
       });
       openFirewall.enable = lib.mkDefault false;
+      assetsPath = "/var/lib/geodata/current";
       config = ''
         global {
           wan_interface: auto
