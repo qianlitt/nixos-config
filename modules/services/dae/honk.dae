@@ -1,0 +1,38 @@
+global {
+    data_dir: '/var/lib/honk-official'
+    store_subscribe: true
+}
+
+experimental {
+    cache_file {
+        enabled: true
+        store_dns: false
+    }
+}
+
+# Proxy groups
+group {
+    Proxy {
+        filter: !name(regex: '官网|剩余|流量|套餐|免费|订阅|到期时间|直连|Expire Date|Traffic|ExpireDate')
+        policy: score
+        interrupt_connections: true
+    }
+    AI {
+        filter: name(regex: '🇺🇸|US|美国|美|United States') && !name(regex: '排除')
+        policy: score
+        final: Proxy
+        interrupt_connections: true
+    }
+    Netflix {
+        filter: name(regex: '🇺🇸|US|美国|美|United States') && !name(regex: '排除')
+        policy: score
+        final: Proxy
+        interrupt_connections: true
+    }
+    Wallet {
+        filter: name(regex: '🇺🇸|US|美国|美|United States') && !name(regex: '排除')
+        policy: score
+        final: Proxy
+        interrupt_connections: true
+    }
+}
