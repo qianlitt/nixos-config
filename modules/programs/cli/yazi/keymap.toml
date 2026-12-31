@@ -24,3 +24,26 @@ desc = "Delete all bookmarks"
 on = ["g", "i"]
 run = "plugin lazygit"
 desc = "run lazygit"
+
+# vcs-files.yazi
+[[mgr.prepend_keymap]]
+on = ["g", "v"]
+run = "plugin vcs-files"
+desc = "Show Git changes under the current directory"
+
+# diff.yazi
+[[mgr.prepend_keymap]]
+on = ["c", "p"]
+run = "plugin diff"
+desc = "Copy diff from selected to hovered file"
+
+# toggle-pane.yazi
+[[mgr.prepend_keymap]]
+on = "T"
+run = "plugin toggle-pane max-preview"
+desc = "Maximize or restore preview"
+
+[[mgr.prepend_keymap]]
+on = ["g", "p"]
+run = "plugin toggle-pane min-preview"
+desc = "Hide or show preview"

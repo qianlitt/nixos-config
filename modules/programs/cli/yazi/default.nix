@@ -14,9 +14,12 @@
 
       plugins = {
         "bookmarks" = pkgs.yaziPlugins.bookmarks;
+        "diff" = pkgs.yaziPlugins.diff;
         "git" = pkgs.yaziPlugins.git;
         "lazygit" = pkgs.yaziPlugins.lazygit;
         "mediainfo" = pkgs.yaziPlugins.mediainfo;
+        "toggle-pane" = pkgs.yaziPlugins.toggle-pane;
+        "vcs-files" = pkgs.yaziPlugins.vcs-files;
       };
 
       initLua = ''
