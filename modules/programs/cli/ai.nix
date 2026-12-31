@@ -22,7 +22,10 @@
       ++ (with inputs.llm-agents.packages.${system}; [
         # AI Coding Agents
         claude-code
-        chatgpt
+        (chatgpt.override {
+          # Wayland 会话下通过 text-input-v3 连接 Fcitx5，避免走 XWayland。
+          commandLineArgs = "\${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-wayland-ime --wayland-text-input-version=3}";
+        })
         codex
         dsh
 
