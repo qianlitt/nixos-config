@@ -32,8 +32,8 @@
       openFirewall.enable = false;
       assetsPath = "/var/lib/geodata/current";
       config = lib.mkIf (config.services.honk-proxy.configFile == null) ''
-        ${builtins.readFile ./common.dae}
-        ${builtins.head (lib.splitString "# Proxy groups" (builtins.readFile ./honk.dae))}
+        ${builtins.readFile ./config/common.dae}
+        ${builtins.head (lib.splitString "# Proxy groups" (builtins.readFile ./config/honk.dae))}
 
         routing {
             fallback: direct

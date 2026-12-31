@@ -32,7 +32,7 @@
       openFirewall.enable = lib.mkDefault false;
       assetsPath = "/var/lib/geodata/current";
       config = lib.mkIf (config.services.dae.configFile == null) ''
-        ${builtins.readFile ./common.dae}
+        ${builtins.readFile ./config/common.dae}
 
         routing {
             fallback: direct

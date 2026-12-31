@@ -10,7 +10,7 @@
       then "honk-proxy"
       else "dae";
 
-    read = file: builtins.readFile (inputs.self.factory.root "modules/services/dae/${file}.dae");
+    read = file: builtins.readFile (inputs.self.factory.root "modules/services/dae/config/${file}.dae");
 
     # 按 hosts/rin.yaml 中已有的密钥选择 "node" 和/或 "subscription"。
     secretSections = ["subscription"];
