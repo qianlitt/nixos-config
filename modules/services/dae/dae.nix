@@ -1,5 +1,6 @@
 {inputs, ...}: {
   flake.modules.nixos."services.dae" = {
+    config,
     lib,
     pkgs,
     ...
@@ -30,17 +31,10 @@
       });
       openFirewall.enable = lib.mkDefault false;
       assetsPath = "/var/lib/geodata/current";
-      config = ''
-        global {
-          wan_interface: auto
-          disable_waiting_network: true
-        }
-        routing {
-          # 纯直连阶段让系统直接查询 DNS，避免 dae 接管 53 端口。
-          dport(53) -> must_direct
-          fallback: direct
-        }
-      '';
+      config = lib.mkIf (config.services.dae.configFile == null) (lib.concatStringsSep "\n" [
+        (builtins.readFile ./common.dae)
+        (builtins.readFile ./dae.dae)
+      ]);
     };
   };
 }
