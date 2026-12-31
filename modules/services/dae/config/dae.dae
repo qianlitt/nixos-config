@@ -1,0 +1,18 @@
+group {
+    Proxy {
+        filter: !name(regex: '官网|剩余|流量|套餐|免费|订阅|到期时间|直连|Expire Date|Traffic|ExpireDate')
+        policy: min_moving_avg
+    }
+    AI {
+        filter: name(regex: '🇺🇸|US|美国|美|United States') && !name(regex: '排除')
+        policy: min_moving_avg
+    }
+    Netflix {
+        filter: name(regex: '🇺🇸|US|美国|美|United States') && !name(regex: '排除')
+        policy: min_moving_avg
+    }
+    Wallet {
+        filter: name(regex: '🇺🇸|US|美国|美|United States') && !name(regex: '排除')
+        policy: min_moving_avg
+    }
+}

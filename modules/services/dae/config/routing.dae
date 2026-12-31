@@ -1,0 +1,54 @@
+routing {
+    # 局域网内广播，防止被代理转发
+    dip(224.0.0.0/4, 'ff00::/8') -> direct
+
+    # 私有地址：直连
+    dip(geoip: private) -> direct
+
+    # CN 地址：除 53/853 外提前直连
+    dip(geoip: cn) && !dport(53, 853) -> direct(must)
+
+    dport(853) -> block
+    l4proto(udp) && dport(443) -> block
+
+    # Game
+    ## Steam：直连
+    domain(geosite: steam@cn,
+    suffix: cm.steampowered.com,
+    suffix: steamserver.net
+    ) -> direct
+
+    domain(geosite: category-games-cn) -> direct
+    domain(geosite: category-game-platforms-download@cn) -> direct
+
+    # CN Direct Services
+    domain(geosite: alibaba) -> direct
+    domain(geosite: apple@cn) -> direct
+    domain(geosite: microsoft@cn) -> direct
+
+    # AI
+    domain(geosite: openai) -> AI
+    domain(geosite: category-ai-!cn) -> AI
+
+    # Dev
+    domain(geosite: github) -> Proxy
+    domain(geosite: docker) -> Proxy
+    domain(geosite: golang) -> Proxy
+
+    # Google
+    domain(geosite: google) -> Proxy
+
+    # Netflix
+    domain(geosite: netflix) -> Netflix
+
+    # Wallet
+    domain(geosite: paypal, geosite: binance, geosite: okx, geosite: category-cryptocurrency) -> Wallet
+
+    domain(geosite: gfw) -> Proxy
+
+    # CN：直连
+    dip(geoip: cn) -> direct
+    domain(geosite: cn) -> direct
+
+    fallback: Proxy
+}
