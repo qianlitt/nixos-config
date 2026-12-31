@@ -14,7 +14,6 @@
 
       plugins = {
         "bookmarks" = pkgs.yaziPlugins.bookmarks;
-        "clipboard" = pkgs.yaziPlugins.clipboard;
         "git" = pkgs.yaziPlugins.git;
         "lazygit" = pkgs.yaziPlugins.lazygit;
         "mediainfo" = pkgs.yaziPlugins.mediainfo;
