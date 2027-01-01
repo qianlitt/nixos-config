@@ -32,11 +32,6 @@
     # https://wiki.nixos.org/wiki/Steam#Steam_fails_to_start._What_do_I_do?
     hardware.graphics.enable = true;
     hardware.graphics.enable32Bit = true;
-
-    # 解决 Lutris 安装过程中 openldap 编译失败的问题
-    nixpkgs.overlays = [
-      inputs.self.overlays.openldap
-    ];
   };
 
   flake.modules.homeManager.game = {pkgs, ...}: let
