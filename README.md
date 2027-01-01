@@ -7,9 +7,7 @@
 
 <p align="center">
   <a href="docs/architecture.md">配置架构</a> ·
-  <a href="docs/sops.md">密钥管理</a> ·
-  <a href="docs/packaging.md">打包指南</a> ·
-  <a href="docs/write-overlays.md">Overlay 编写指南</a>
+  <a href="docs/sops.md">密钥管理</a>
 </p>
 
 ## 桌面与终端

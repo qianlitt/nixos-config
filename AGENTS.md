@@ -2,7 +2,9 @@
 
 ## Project Structure and Module Organization
 
-This NixOS and Home Manager flake uses flake-parts and `import-tree` to load `modules/`. Put reusable configuration in `modules/system/`, `modules/services/`, or `modules/programs/`. Compose shared defaults in `modules/profiles/` and keep machine-specific settings in `modules/hosts/`. Host directories use `<purpose>-<hostname>`, such as `desktop-rin` and `server-frieren`. Shared user definitions live in `modules/users/` and overlays in `modules/overlays/`. Maintain custom packages in `qianlitt/nur-packages` and consume them through the `nur-qianlitt` input. See `docs/packaging.md` for usage. Keep supporting files next to the module that uses them, as with `modules/programs/cli/zellij/layouts/`. See `docs/architecture.md` for how the flake assembles configurations.
+This NixOS and Home Manager flake uses flake-parts and `import-tree` to load `modules/`. Put reusable configuration in `modules/system/`, `modules/services/`, or `modules/programs/`. Compose shared defaults in `modules/profiles/` and keep machine-specific settings in `modules/hosts/`. Host directories use `<purpose>-<hostname>`, such as `desktop-rin` and `server-frieren`. Shared user definitions live in `modules/users/`. Keep supporting files next to the module that uses them, as with `modules/programs/cli/zellij/layouts/`. See `docs/architecture.md` for how the flake assembles configurations.
+
+Maintain custom packages and overlays in `qianlitt/nur-packages` and consume them through the `nur-qianlitt` input. After upstream changes merge, run `nix flake update nur-qianlitt` in this repository. Enable each overlay in the module that needs it. For example, the Fcitx5 module sets `nixpkgs.overlays = [inputs.nur-qianlitt.overlays.fcitx5];`.
 
 ## Build and Development Commands
 
