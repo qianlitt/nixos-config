@@ -1,9 +1,6 @@
 {inputs, ...}: {
   flake.modules.nixos.fcitx5 = {pkgs, ...}: {
-    # 导入 Overlays
-    nixpkgs.overlays = [
-      inputs.self.overlays.fcitx5
-    ];
+    nixpkgs.overlays = [inputs.nur-qianlitt.overlays.fcitx5];
 
     i18n.inputMethod = {
       enable = true;

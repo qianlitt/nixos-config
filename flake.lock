@@ -1214,11 +1214,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798375385,
-        "narHash": "sha256-80K4pw2r0y5FJnsdNNZnmhqnMzxK8HtaLTJcjY14viI=",
+        "lastModified": 1798767022,
+        "narHash": "sha256-7CU0fl6TbzlOFPfVEXijLmz8jqqB/ODZFt2Q2AgaR2E=",
         "owner": "qianlitt",
         "repo": "nur-packages",
-        "rev": "893c6d3bc822235036cb030ec053db323e65ac4a",
+        "rev": "5b9eaf7aa579823152ee75ae936e89f3dc9f9b80",
         "type": "github"
       },
       "original": {
