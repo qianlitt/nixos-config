@@ -31,7 +31,6 @@
         deadnix
         statix
         nurl
-        mcp-nixos
 
         # Secrets
         age
